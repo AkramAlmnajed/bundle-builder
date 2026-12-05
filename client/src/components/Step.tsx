@@ -7,6 +7,7 @@ import caretUp from '@/assets/icons/caret-up.svg'
 import { useBundle } from '@/state/BundleContext'
 import { getSelectedCount } from '@/state/selectors'
 import type { Step as StepType } from '@/types'
+import { ProductCard } from './ProductCard'
 
 // the plan logo is 27px tall in the design, the other icons sit in a 26px box
 const icons: Record<string, { src: string; box: string }> = {
@@ -64,6 +65,21 @@ export function Step({ step, index }: Props) {
             <img src={caretDown} alt="" className="shrink-0" />
           )}
         </button>
+
+        {isOpen && products.length > 0 && (
+          <div className="grid w-full grid-cols-2 gap-15">
+            {products.map((product, i) => {
+              const isLoneLast = i === products.length - 1 && products.length % 2 === 1
+              return (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  className={isLoneLast ? 'col-span-2 w-360 justify-self-center' : ''}
+                />
+              )
+            })}
+          </div>
+        )}
 
         {isOpen && next && (
           <button
