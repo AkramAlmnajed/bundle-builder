@@ -164,9 +164,11 @@ export function ReviewPanel() {
                   {catalog.financing}
                 </span>
                 <div className="flex items-baseline gap-8 whitespace-nowrap">
-                  <span className="text-18 leading-20 font-medium tracking-compare text-gray-600 line-through md:text-22 lg:text-18">
-                    {formatPrice(compareTotal)}
-                  </span>
+                  {compareTotal > total && (
+                    <span className="text-18 leading-20 font-medium tracking-compare text-gray-600 line-through md:text-22 lg:text-18">
+                      {formatPrice(compareTotal)}
+                    </span>
+                  )}
                   <span className="text-24 leading-32 font-bold tracking-total text-purple md:text-28 lg:text-24">
                     {formatPrice(total)}
                   </span>
