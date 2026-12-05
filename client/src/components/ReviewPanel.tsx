@@ -20,6 +20,19 @@ function Prices({ price, comparePrice, suffix = '' }: { price: number; comparePr
   )
 }
 
+// true for a few seconds after show() is called
+function useFlash(ms = 2500) {
+  const [isOn, setIsOn] = useState(false)
+
+  useEffect(() => {
+    if (!isOn) return
+    const timer = setTimeout(() => setIsOn(false), ms)
+    return () => clearTimeout(timer)
+  }, [isOn, ms])
+
+  return [isOn, () => setIsOn(true)] as const
+}
+
 function ReviewLine({ line, showVariant }: { line: Line; showVariant: boolean }) {
   const { dispatch } = useBundle()
   const { product, variant } = line
@@ -64,20 +77,15 @@ function PlanLine({ line }: { line: Line }) {
 
 export function ReviewPanel() {
   const { catalog, state } = useBundle()
-  const [isSaved, setIsSaved] = useState(false)
+  const [isSaved, showSaved] = useFlash()
+  const [isCheckedOut, showCheckout] = useFlash(4000)
   const groups = getReviewGroups(state, catalog)
   const { total, compareTotal, savings } = getTotals(state, catalog)
   const { shipping } = catalog
 
-  useEffect(() => {
-    if (!isSaved) return
-    const timer = setTimeout(() => setIsSaved(false), 2500)
-    return () => clearTimeout(timer)
-  }, [isSaved])
-
   function handleSave() {
     saveSystem(state)
-    setIsSaved(true)
+    showSaved()
   }
 
   return (
@@ -150,11 +158,16 @@ export function ReviewPanel() {
               )}
               <button
                 type="button"
-                onClick={() => alert('Thanks! Checkout is not part of this prototype.')}
+                onClick={showCheckout}
                 className="w-full cursor-pointer rounded-4 bg-purple px-16 py-13 font-norms text-17 leading-22 font-bold text-white"
               >
                 Checkout
               </button>
+              {isCheckedOut && (
+                <p role="status" className="text-center text-12 leading-16 font-medium text-label">
+                  Thanks! Checkout isn’t connected in this prototype.
+                </p>
+              )}
             </div>
           </div>
 
