@@ -85,6 +85,7 @@
       "step": "plan",
       "group": "plan",
       "title": "Cam Unlimited",
+      "highlight": "Unlimited",
       "image": "/images/plan-shield.svg",
       "price": 999,
       "comparePrice": 1299,

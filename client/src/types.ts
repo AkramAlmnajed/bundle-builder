@@ -10,6 +10,8 @@ export type Product = {
   step: string
   group: string
   title: string
+  // part of the title shown in purple in the review panel
+  highlight?: string
   description?: string
   image: string
   badge?: string

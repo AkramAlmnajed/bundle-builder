@@ -141,6 +141,7 @@
   /* 0.5px strokes that take no layout space, like Figma strokes */
   --shadow-line-top: inset 0 0.5px 0 var(--color-ink);
   --shadow-line-y: inset 0 0.5px 0 var(--color-ink), inset 0 -0.5px 0 var(--color-ink);
+  --shadow-divider: inset 0 1px 0 var(--color-gray-400);
 }
 
 body {

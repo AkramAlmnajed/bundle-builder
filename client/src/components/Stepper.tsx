@@ -7,44 +7,60 @@ import reviewPlusIcon from '@/assets/icons/review-plus.svg'
 type Props = {
   qty: number
   locked?: boolean
+  // smaller version used in the review panel
+  compact?: boolean
   onChange: (qty: number) => void
 }
 
-const lockedButton = 'border border-gray-400 bg-disabled'
+const button = 'flex size-20 cursor-pointer items-center justify-center rounded-4 disabled:cursor-default'
 
-export function Stepper({ qty, locked, onChange }: Props) {
+export function Stepper({ qty, locked, compact, onChange }: Props) {
   const canDecrease = !locked && qty > 0
 
-  let minusStyle = 'border-2 border-gray-200 bg-gray-200'
-  let minusSrc = minusIcon
+  let minus = compact ? 'bg-white' : 'border-2 border-gray-200 bg-gray-200'
+  let plus = compact ? 'bg-white' : 'bg-gray-200'
+  let minusSrc = compact ? reviewMinusIcon : minusIcon
+  let plusSrc = compact ? reviewPlusIcon : plusIcon
+
   if (locked) {
-    minusStyle = lockedButton
+    minus = plus = 'border border-gray-400 bg-disabled'
     minusSrc = reviewMinusIcon
+    plusSrc = reviewPlusIcon
   } else if (!canDecrease) {
-    minusStyle = 'border-2 border-gray-300 bg-white'
+    minus = 'border-2 border-gray-300 bg-white'
     minusSrc = minusDisabledIcon
   }
 
   return (
-    <div className="flex h-full w-80 items-center justify-center gap-10 py-4">
+    <div
+      className={`flex items-center py-4 ${compact ? 'w-72 shrink-0 justify-between' : 'h-full w-80 justify-center gap-10'}`}
+    >
       <button
         type="button"
         aria-label="Decrease quantity"
         disabled={!canDecrease}
         onClick={() => onChange(qty - 1)}
-        className={`flex size-20 cursor-pointer items-center justify-center rounded-4 disabled:cursor-default ${minusStyle}`}
+        className={`${button} ${minus}`}
       >
         <img src={minusSrc} alt="" />
       </button>
-      <span className="text-16 leading-20 font-medium text-obsidian">{qty}</span>
+      <span
+        className={
+          compact
+            ? 'w-8 text-14 leading-16 font-semibold text-obsidian'
+            : 'text-16 leading-20 font-medium text-obsidian'
+        }
+      >
+        {qty}
+      </span>
       <button
         type="button"
         aria-label="Increase quantity"
         disabled={locked}
         onClick={() => onChange(qty + 1)}
-        className={`flex size-20 cursor-pointer items-center justify-center rounded-4 disabled:cursor-default ${locked ? lockedButton : 'bg-gray-200'}`}
+        className={`${button} ${plus}`}
       >
-        <img src={locked ? reviewPlusIcon : plusIcon} alt="" />
+        <img src={plusSrc} alt="" />
       </button>
     </div>
   )
