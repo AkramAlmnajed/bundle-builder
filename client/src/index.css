@@ -1,11 +1,16 @@
 @import 'tailwindcss';
 
+/* Chrome on Windows uses the win metrics of these fonts, Figma and macOS use hhea.
+   The overrides pin every platform to the hhea values so text sits where the design has it. */
 @font-face {
   font-family: 'Gilroy';
   src: url('/fonts/gilroy-regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  ascent-override: 77.5%;
+  descent-override: 22.5%;
+  line-gap-override: 20%;
 }
 
 @font-face {
@@ -14,6 +19,9 @@
   font-weight: 400;
   font-style: italic;
   font-display: swap;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -22,6 +30,9 @@
   font-weight: 500;
   font-style: normal;
   font-display: swap;
+  ascent-override: 77.4%;
+  descent-override: 22.6%;
+  line-gap-override: 21.3%;
 }
 
 @font-face {
@@ -30,6 +41,9 @@
   font-weight: 600;
   font-style: normal;
   font-display: swap;
+  ascent-override: 77.4%;
+  descent-override: 22.6%;
+  line-gap-override: 22.5%;
 }
 
 @font-face {
@@ -38,6 +52,9 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  ascent-override: 77.3%;
+  descent-override: 22.7%;
+  line-gap-override: 23.8%;
 }
 
 @font-face {
@@ -46,6 +63,9 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  ascent-override: 95%;
+  descent-override: 33%;
+  line-gap-override: 0%;
 }
 
 @theme {
@@ -119,6 +139,10 @@
   --radius-5: 5px;
   --radius-7: 7px;
   --radius-10: 10px;
+
+  /* 0.5px strokes that take no layout space, like Figma strokes */
+  --shadow-line-top: inset 0 0.5px 0 var(--color-ink);
+  --shadow-line-y: inset 0 0.5px 0 var(--color-ink), inset 0 -0.5px 0 var(--color-ink);
 }
 
 body {
