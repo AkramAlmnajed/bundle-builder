@@ -9,13 +9,20 @@ import { getSelectedCount } from '@/state/selectors'
 import type { Step as StepType } from '@/types'
 import { ProductCard } from './ProductCard'
 
-// the plan logo is 27px tall in the design, the other icons sit in a 26px box
-const icons: Record<string, { src: string; box: string }> = {
-  cameras: { src: camerasIcon, box: 'h-26' },
-  plan: { src: planIcon, box: 'h-27' },
-  sensors: { src: sensorsIcon, box: 'h-26' },
-  protection: { src: protectionIcon, box: 'h-26' },
+// icon boxes are 20px on phones, 30px in the in-between layout and 26px on desktop.
+// The sensors glyph is a bit bigger than its box and the protection glyph keeps its size.
+const icons: Record<string, { src: string; box: string; img: string }> = {
+  cameras: { src: camerasIcon, box: 'size-20 md:size-30 lg:size-26', img: 'size-full' },
+  plan: { src: planIcon, box: 'h-25 w-24 md:h-31 md:w-30 lg:h-27 lg:w-26', img: 'size-full' },
+  sensors: { src: sensorsIcon, box: 'size-20 md:size-30 lg:size-26', img: 'h-[106%] max-w-none' },
+  protection: { src: protectionIcon, box: 'size-20 md:size-30 lg:size-26', img: 'h-20 max-w-none lg:h-auto' },
 }
+
+// in-between layout: as many columns as fit (3 to 5), leftover cards centred
+const cardWidth =
+  'md:max-lg:w-[calc((100%-30px)/3)] md:max-lg:@cards-4:w-[calc((100%-45px)/4)] md:max-lg:@cards-5:w-[calc((100%-60px)/5)]'
+const loneCard =
+  'sm:max-md:col-span-2 sm:max-md:w-360 sm:max-md:justify-self-center lg:col-span-2 lg:w-360 lg:justify-self-center'
 
 type Props = {
   step: StepType
@@ -33,7 +40,7 @@ export function Step({ step, index }: Props) {
   return (
     <div className={isOpen ? 'flex flex-col gap-5 rounded-10 bg-panel pt-15' : 'flex flex-col gap-5'}>
       <p
-        className={`px-15 font-medium leading-none tracking-step text-label uppercase ${isOpen ? 'text-12' : 'text-10'}`}
+        className={`px-15 font-medium leading-none tracking-step text-label uppercase ${isOpen ? 'text-12' : 'text-10 md:text-12 lg:text-10'}`}
       >
         Step {index + 1} of {catalog.steps.length}
       </p>
@@ -49,32 +56,31 @@ export function Step({ step, index }: Props) {
         >
           <span className="flex flex-1 items-center gap-8">
             {icon && (
-              <span className={`flex w-26 shrink-0 items-center justify-center ${icon.box}`}>
-                <img src={icon.src} alt="" className="max-w-none" />
+              <span className={`flex shrink-0 items-center justify-center ${icon.box}`}>
+                <img src={icon.src} alt="" className={icon.img} />
               </span>
             )}
-            <span className="flex-1 text-22 leading-none font-semibold text-obsidian">{step.title}</span>
+            <span className="flex-1 text-18 leading-none font-semibold text-obsidian md:text-28 lg:text-22">{step.title}</span>
           </span>
 
-          {isOpen ? (
-            <span className="flex shrink-0 items-center gap-4">
-              <span className="text-14 leading-16 font-medium text-purple">{selectedCount} selected</span>
-              <img src={caretUp} alt="" />
+          {/* phones show the count on collapsed steps too */}
+          <span className="flex shrink-0 items-center gap-4">
+            <span className={`text-14 leading-16 font-medium text-purple ${isOpen ? '' : 'md:hidden'}`}>
+              {selectedCount} selected
             </span>
-          ) : (
-            <img src={caretDown} alt="" className="shrink-0" />
-          )}
+            <img src={isOpen ? caretUp : caretDown} alt="" />
+          </span>
         </button>
 
         {isOpen && products.length > 0 && (
-          <div className="grid w-full grid-cols-2 gap-15">
+          <div className="@container grid w-full grid-cols-1 gap-15 sm:grid-cols-2 md:max-lg:flex md:max-lg:flex-wrap md:max-lg:justify-center">
             {products.map((product, i) => {
               const isLoneLast = i === products.length - 1 && products.length % 2 === 1
               return (
                 <ProductCard
                   key={product.id}
                   product={product}
-                  className={isLoneLast ? 'col-span-2 w-360 justify-self-center' : ''}
+                  className={`${cardWidth} ${isLoneLast ? loneCard : ''}`}
                 />
               )
             })}

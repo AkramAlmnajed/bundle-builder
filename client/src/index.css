@@ -75,6 +75,16 @@
   --tracking-*: initial;
   --leading-*: initial;
   --shadow-*: initial;
+  --breakpoint-*: initial;
+
+  /* sm: two horizontal cards fit side by side, md: the two column review fits, lg: the desktop layout (1196px + scrollbar) fits */
+  --breakpoint-sm: 744px;
+  --breakpoint-md: 860px;
+  --breakpoint-lg: 1240px;
+
+  /* in-between card grid widths: the narrowest camera card is 212px, cards are 15px apart */
+  --container-cards-4: 893px; /* 4 x 212 + 3 x 15 */
+  --container-cards-5: 1120px; /* 5 x 212 + 4 x 15 */
 
   /* p-11 = 11px, gap-15 = 15px, w-768 = 768px */
   --spacing: 1px;
@@ -114,8 +124,11 @@
   --text-16: 16px;
   --text-17: 17px;
   --text-18: 18px;
+  --text-20: 20px;
   --text-22: 22px;
   --text-24: 24px;
+  --text-28: 28px;
+  --text-hero: 31.875px;
 
   /* Figma rounds percentage line heights to whole pixels, so the px values are used directly (leading-16 etc.) */
   --leading-none: 1;
@@ -123,13 +136,15 @@
   --tracking-step: 1.6px;
   --tracking-card: 0.6px;
   --tracking-section: 0.36px;
-  --tracking-line: 0.07px;
-  --tracking-compare: 0.045px;
   --tracking-save: -0.016px;
-  --tracking-total: -0.03px;
-  --tracking-plan: -0.032px;
   --tracking-congrats: -0.056px;
-  --tracking-finance: -0.6px;
+  --tracking-hero: -0.064px;
+  /* these scale with the font size across the three frames */
+  --tracking-line: 0.005em;
+  --tracking-compare: 0.0025em;
+  --tracking-total: -0.00125em;
+  --tracking-plan: -0.002em;
+  --tracking-finance: -0.05em;
 
   --radius-2: 2px;
   --radius-3: 3px;

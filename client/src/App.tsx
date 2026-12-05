@@ -16,7 +16,10 @@ function App() {
 
   return (
     <BundleProvider catalog={catalog}>
-      <main className="mx-auto flex w-1196 items-start gap-29 pt-49 pb-50">
+      <main className="mx-auto flex w-full flex-col pt-31 md:gap-34 md:px-20 md:pt-49 md:pb-62 lg:w-1196 lg:flex-row lg:items-start lg:gap-29 lg:px-0 lg:pb-50">
+        <h1 className="px-21 pb-20 text-center text-hero leading-35 font-bold tracking-hero text-ink md:hidden">
+          Let’s get started!
+        </h1>
         <Builder />
         <ReviewPanel />
       </main>

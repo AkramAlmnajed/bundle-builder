@@ -5,7 +5,7 @@ export function Builder() {
   const { catalog } = useBundle()
 
   return (
-    <section className="flex w-768 shrink-0 flex-col gap-13">
+    <section className="flex w-full flex-col gap-5 md:gap-13 lg:w-768 lg:shrink-0">
       {catalog.steps.map((step, index) => (
         <Step key={step.id} step={step} index={index} />
       ))}
