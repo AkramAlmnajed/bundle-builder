@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs'
+import { rmSync, writeFileSync } from 'node:fs'
 import type { Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -52,6 +52,7 @@ describe('GET /api/catalog', () => {
     })
 
     afterAll(() => {
+      rmSync(badJson, { force: true })
       jest.restoreAllMocks()
     })
 
