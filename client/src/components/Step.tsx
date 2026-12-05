@@ -18,7 +18,7 @@ const icons: Record<string, { src: string; box: string; img: string }> = {
   protection: { src: protectionIcon, box: 'size-20 md:size-30 lg:size-26', img: 'h-20 max-w-none lg:h-auto' },
 }
 
-// in-between layout: as many columns as fit (3 to 5), leftover cards centred
+// in-between layout: as many columns as fit (3 to 5), leftover cards centered
 const cardWidthClass =
   'md:max-lg:w-[calc((100%-30px)/3)] md:max-lg:@cards-4:w-[calc((100%-45px)/4)] md:max-lg:@cards-5:w-[calc((100%-60px)/5)]'
 const loneCardClass =

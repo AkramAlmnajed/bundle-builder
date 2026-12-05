@@ -21,7 +21,7 @@ function Prices({ price, comparePrice, suffix = '' }: { price: number; comparePr
   )
 }
 
-// true for a few seconds after show() is called, clicking again restarts the timer
+// true for a few seconds after show() is called, calling it again restarts the timer
 function useFlash(ms = 2500) {
   const [isOn, setIsOn] = useState(false)
   const timer = useRef<number>(undefined)
