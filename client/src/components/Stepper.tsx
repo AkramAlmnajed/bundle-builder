@@ -12,7 +12,7 @@ type Props = {
   onChange: (qty: number) => void
 }
 
-const button = 'flex size-20 cursor-pointer items-center justify-center rounded-4 disabled:cursor-default'
+const buttonClass = 'flex size-20 cursor-pointer items-center justify-center rounded-4 disabled:cursor-default'
 
 export function Stepper({ qty, locked, compact, onChange }: Props) {
   const canDecrease = !locked && qty > 0
@@ -40,7 +40,7 @@ export function Stepper({ qty, locked, compact, onChange }: Props) {
         aria-label="Decrease quantity"
         disabled={!canDecrease}
         onClick={() => onChange(qty - 1)}
-        className={`${button} ${minus}`}
+        className={`${buttonClass} ${minus}`}
       >
         <img src={minusSrc} alt="" />
       </button>
@@ -58,7 +58,7 @@ export function Stepper({ qty, locked, compact, onChange }: Props) {
         aria-label="Increase quantity"
         disabled={locked}
         onClick={() => onChange(qty + 1)}
-        className={`${button} ${plus}`}
+        className={`${buttonClass} ${plus}`}
       >
         <img src={plusSrc} alt="" />
       </button>

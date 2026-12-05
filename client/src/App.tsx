@@ -5,7 +5,7 @@ import { loadCatalog } from '@/lib/catalog'
 import { BundleProvider } from '@/state/BundleProvider'
 import type { Catalog } from '@/types'
 
-function App() {
+export function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null)
 
   useEffect(() => {
@@ -26,5 +26,3 @@ function App() {
     </BundleProvider>
   )
 }
-
-export default App

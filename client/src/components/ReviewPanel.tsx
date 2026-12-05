@@ -8,6 +8,7 @@ import { Stepper } from './Stepper'
 
 const sectionClass = 'flex flex-col gap-8 pt-15 shadow-divider'
 const sectionTitleClass = 'text-12 leading-16 font-regular tracking-section text-gray-500 uppercase'
+const lineNameClass = 'flex-1 text-12 leading-16 font-medium tracking-line text-obsidian md:text-18 lg:text-14'
 
 function Prices({ price, comparePrice, suffix = '' }: { price: number; comparePrice: number; suffix?: string }) {
   return (
@@ -43,7 +44,7 @@ function ReviewLine({ line, showVariant }: { line: Line; showVariant: boolean })
     <div className="flex items-center gap-16">
       <div className="flex flex-1 items-center gap-12">
         <img src={image} alt="" className="size-41 shrink-0 rounded-5 bg-white object-contain" />
-        <p className="flex-1 text-12 leading-16 font-medium tracking-line text-obsidian md:text-18 lg:text-14">{name}</p>
+        <p className={lineNameClass}>{name}</p>
         <Stepper
           compact
           qty={line.qty}
@@ -130,9 +131,7 @@ export function ReviewPanel() {
                   <span className="flex size-41 shrink-0 items-center justify-center rounded-5 bg-white">
                     <img src={shippingIcon} alt="" />
                   </span>
-                  <p className="flex-1 text-12 leading-16 font-medium tracking-line text-obsidian md:text-18 lg:text-14">
-                    {shipping.title}
-                  </p>
+                  <p className={lineNameClass}>{shipping.title}</p>
                 </div>
                 <Prices price={shipping.price} comparePrice={shipping.comparePrice} />
               </div>
@@ -152,7 +151,7 @@ export function ReviewPanel() {
                 />
                 <div className="hidden flex-1 text-18 leading-20 tracking-card text-ink md:block lg:hidden">
                   <p className="font-semibold">30-day hassle-free returns</p>
-                  <p className="mt-20 font-regular">
+                  <p className="mt-20">
                     If you're not totally in love with the product, we will refund you 100%.
                   </p>
                 </div>
@@ -197,7 +196,7 @@ export function ReviewPanel() {
             type="button"
             onClick={handleSave}
             aria-live="polite"
-            className="cursor-pointer text-center text-12 leading-14 font-regular md:text-14 md:leading-17 tracking-save text-label italic underline decoration-from-font [text-underline-position:from-font]"
+            className="cursor-pointer text-center text-12 leading-14 font-regular tracking-save text-label italic underline decoration-from-font [text-underline-position:from-font] md:text-14 md:leading-17"
           >
             {isSaved ? 'Saved! Your system will be here next time.' : 'Save my system for later'}
           </button>
