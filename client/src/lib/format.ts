@@ -1,5 +1,7 @@
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+
 export function formatPrice(cents: number) {
-  return `$${(cents / 100).toFixed(2)}`
+  return usd.format(cents / 100)
 }
 
 export function priceLabel(cents: number, suffix = '') {

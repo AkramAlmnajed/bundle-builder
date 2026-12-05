@@ -42,7 +42,7 @@ export function Stepper({ qty, locked, max, compact, onChange }: Props) {
 
   return (
     <div
-      className={`flex items-center py-4 ${compact ? 'w-72 shrink-0 justify-between' : 'h-full w-80 justify-center gap-10'}`}
+      className={`flex items-center py-4 ${compact ? 'min-w-72 shrink-0 justify-between gap-4' : 'h-full min-w-80 justify-center gap-10'}`}
     >
       <button
         type="button"
@@ -56,7 +56,7 @@ export function Stepper({ qty, locked, max, compact, onChange }: Props) {
       <span
         className={
           compact
-            ? 'w-8 text-14 leading-16 font-semibold text-obsidian'
+            ? 'min-w-8 text-14 leading-16 font-semibold text-obsidian'
             : 'text-16 leading-20 font-medium text-obsidian'
         }
       >
