@@ -149,7 +149,7 @@ describe('initial state', () => {
       qty: { 'floodlight-v2:black': 1 },
       activeVariants: { 'floodlight-v2': 'black' },
     })
-    expect(state.qty).toEqual({ 'floodlight-v2:black': 1 })
+    expect(state.qty).toEqual({ 'floodlight-v2:black': 1, 'sense-hub': 1 })
     expect(state.activeVariants['floodlight-v2']).toBe('black')
     expect(state.activeVariants['cam-v4']).toBe('white')
   })
@@ -160,10 +160,10 @@ describe('initial state', () => {
   })
 })
 
-describe('plan quantity', () => {
+describe('quantity limits', () => {
   const plan = catalog.products.find((product) => product.id === 'cam-unlimited')!
 
-  it('goes between 0 and 1', () => {
+  it('keeps the plan between 0 and 1', () => {
     let state = initState(catalog)
     state = reducer(state, { type: 'setQty', key: plan.id, qty: 2, max: plan.maxQty })
     expect(getQty(state, plan.id)).toBe(1)
@@ -174,6 +174,11 @@ describe('plan quantity', () => {
   it('caps an older save that has more than one plan', () => {
     const state = initState(catalog, { qty: { 'cam-unlimited': 2 }, activeVariants: {} })
     expect(getQty(state, plan.id)).toBe(1)
+  })
+
+  it('keeps the required hub at 1 even if a save says otherwise', () => {
+    const state = initState(catalog, { qty: { 'sense-hub': 0 }, activeVariants: {} })
+    expect(getQty(state, 'sense-hub')).toBe(1)
   })
 })
 

@@ -39,9 +39,11 @@ export function initState(catalog: Catalog, saved?: SavedSystem | null): State {
   }
 
   const startQty = { ...(saved?.qty ?? qty) }
-  // an older save can't put a product over its limit (the plan is capped at 1)
+  // an older save can't put a product over its limit (the plan is capped at 1) or change a locked one
   for (const product of catalog.products) {
-    if (product.maxQty !== undefined && (startQty[product.id] ?? 0) > product.maxQty) {
+    if (product.locked) {
+      startQty[product.id] = product.defaultQty ?? 0
+    } else if (product.maxQty !== undefined && (startQty[product.id] ?? 0) > product.maxQty) {
       startQty[product.id] = product.maxQty
     }
   }
