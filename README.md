@@ -57,3 +57,6 @@ Places where the design was inconsistent and what I went with:
 - The client trusts the catalog shape. A schema check on both sides would be worth adding if the data ever comes from somewhere else.
 - Saved quantities aren't matched against the current catalog, so a renamed product would just lose its saved qty.
 - The designs don't show product cards on phones or steps 2-4 opened at smaller sizes, so those layouts are my call.
+
+
+Done By : FullStack Akram Saeed Almnajed .
