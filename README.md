@@ -37,16 +37,17 @@ The client proxies `/api` to port 4000. If the API isn't running (or fails), the
 
 Places where the design was inconsistent and what I went with:
 
-- Frames 1735 and 1736 are both 1440px wide, so 1735 (the frame linked in the brief) is used for desktop and 1736 for the in-between layout below 1240px. Phones follow the iPhone frame.
+- Frames 1735 and 1736 are both 1440px wide. 1735 is used for desktop because the brief describes the review panel next to the builder, while 1736 stacks it below, so 1736 is the in-between layout. Phones follow the iPhone frame.
 - Wyze Cam Pan v3: the card says $34.98 / $39.98, but the review line for 2 says $47.98 / $57.98. I used $23.99 / $28.99 per unit so the review and totals match the design. The "Save 12%" badge is kept as designed text.
 - The card minus button is disabled only at 0.
 - The financing line ("as low as $19.19/mo") is fixed text from the JSON, not calculated.
 - The Sense Hub is required and locked at 1 (free), as in the design.
 - The struck-through total ($238.81) leaves out the shipping discount, because that's the only way the design's numbers add up.
-- Card spacing and text width differ slightly between cards in the design. All cards use the same layout (13px image gap, 205px text). Review lines use an 8px gap with prices centered vertically, where the design mixes 8/12px and top/center.
+- Card spacing and text width vary slightly between cards in the design. All cards share one layout. Review lines use one gap and centered prices, where the design mixes them.
+- A card with colors stays selected while any of its colors has a qty above 0, even if the active color is at 0, so switching colors doesn't make it look unselected.
 - The iPhone frame titles the plan section "Home monitoring plan". It's "Plan" everywhere, like desktop.
 - Step 4 has no Next button, since there's no step after it.
-- Breakpoints come from where each layout stops fitting: 744px (two horizontal cards), 860px (two-column review), 1240px (desktop plus a scrollbar). The in-between camera grid goes 5/4/3 columns from the narrowest card width (212px), leftover cards centered.
+- Breakpoints are where each layout stops fitting: around 744px, 860px and 1240px. The tablet camera grid steps down from 5 to 3 columns.
 
 ## Not done / next steps
 
