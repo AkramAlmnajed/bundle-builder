@@ -19,7 +19,13 @@ export function loadSystem(store: Store = localStorage): SavedSystem | null {
     if (!raw) return null
     const system = JSON.parse(raw)
     if (!isObject(system?.qty) || !isObject(system?.activeVariants)) return null
-    return system
+    // drop single bad values instead of throwing the whole save away
+    const qty = Object.entries(system.qty).filter(([, value]) => Number.isInteger(value) && Number(value) >= 0)
+    const activeVariants = Object.entries(system.activeVariants).filter(([, value]) => typeof value === 'string')
+    return {
+      qty: Object.fromEntries(qty) as SavedSystem['qty'],
+      activeVariants: Object.fromEntries(activeVariants) as SavedSystem['activeVariants'],
+    }
   } catch {
     return null
   }

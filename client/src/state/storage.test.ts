@@ -38,4 +38,19 @@ describe('save my system for later', () => {
     store.setItem('bundle-builder:system', JSON.stringify({ qty: null, activeVariants: {} }))
     expect(loadSystem(store)).toBeNull()
   })
+
+  it('drops bad values from an older or edited save', () => {
+    const store = fakeStore()
+    store.setItem(
+      'bundle-builder:system',
+      JSON.stringify({
+        qty: { 'cam-v4:white': 'abc', 'cam-pan-v3:white': -4, 'motion-sensor': 2.5, 'microsd-256': 1 },
+        activeVariants: { 'cam-v4': 5, 'floodlight-v2': 'black' },
+      }),
+    )
+    expect(loadSystem(store)).toEqual({
+      qty: { 'microsd-256': 1 },
+      activeVariants: { 'floodlight-v2': 'black' },
+    })
+  })
 })

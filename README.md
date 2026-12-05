@@ -31,7 +31,7 @@ The client proxies `/api` to port 4000. If the API isn't running (or fails), the
 - The catalog comes from `GET /api/catalog` with the local JSON as a fallback, so the UI is fully data-driven but doesn't depend on the server being up. The server reads the file on each request and returns a 500 with a short message if it's missing or broken.
 - The plan is a subscription, so it's capped at 1 with `maxQty` in the catalog: its card stepper goes between 0 and 1, and an older save with more is cut back to 1. The review line has no stepper, as in the design.
 - Prices are stored in cents to avoid float rounding and formatted only for display.
-- "Save my system for later" writes the qty map and the active variant per product to localStorage (`bundle-builder:system`). The open step isn't saved. On load a saved system is restored, otherwise you get the design's starting state. Broken saved data is ignored.
+- "Save my system for later" writes the qty map and the active variant per product to localStorage (`bundle-builder:system`). The open step isn't saved. On load a saved system is restored, otherwise you get the design's starting state. Broken saved data is ignored, and single bad values (a negative qty, a color that no longer exists) are dropped.
 
 ## Design notes
 

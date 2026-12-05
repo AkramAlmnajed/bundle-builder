@@ -153,6 +153,11 @@ describe('initial state', () => {
     expect(state.activeVariants['floodlight-v2']).toBe('black')
     expect(state.activeVariants['cam-v4']).toBe('white')
   })
+
+  it('falls back to the default color when the saved one no longer exists', () => {
+    const state = initState(catalog, { qty: {}, activeVariants: { 'cam-v4': 'purple' } })
+    expect(state.activeVariants['cam-v4']).toBe('white')
+  })
 })
 
 describe('plan quantity', () => {

@@ -29,8 +29,10 @@ export function initState(catalog: Catalog, saved?: SavedSystem | null): State {
       for (const variant of product.variants) {
         if (variant.defaultQty) qty[lineKey(product.id, variant.id)] = variant.defaultQty
       }
+      // a saved color that's no longer in the catalog is skipped
+      const savedVariant = product.variants.find((variant) => variant.id === saved?.activeVariants[product.id])
       const seeded = product.variants.find((variant) => variant.defaultQty)
-      activeVariants[product.id] = (seeded ?? product.variants[0]).id
+      activeVariants[product.id] = (savedVariant ?? seeded ?? product.variants[0]).id
     } else if (product.defaultQty) {
       qty[product.id] = product.defaultQty
     }
@@ -46,7 +48,7 @@ export function initState(catalog: Catalog, saved?: SavedSystem | null): State {
 
   return {
     qty: startQty,
-    activeVariants: { ...activeVariants, ...saved?.activeVariants },
+    activeVariants,
     openStep: catalog.steps[0]?.id ?? null,
   }
 }
