@@ -1,0 +1,45 @@
+export type Variant = {
+  id: string
+  name: string
+  image: string
+  defaultQty?: number
+}
+
+export type Product = {
+  id: string
+  step: string
+  group: string
+  title: string
+  description?: string
+  image: string
+  badge?: string
+  // prices are in cents
+  price: number
+  comparePrice?: number
+  priceSuffix?: string
+  locked?: boolean
+  defaultQty?: number
+  variants?: Variant[]
+}
+
+export type Step = {
+  id: string
+  title: string
+}
+
+export type Group = {
+  id: string
+  title: string
+}
+
+export type Catalog = {
+  steps: Step[]
+  groups: Group[]
+  products: Product[]
+  shipping: {
+    title: string
+    price: number
+    comparePrice: number
+  }
+  financing: string
+}
