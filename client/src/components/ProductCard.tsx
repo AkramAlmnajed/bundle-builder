@@ -43,6 +43,7 @@ export function ProductCard({ product, className = '' }: Props) {
               {product.description}{' '}
               <a
                 href="#"
+                onClick={(e) => e.preventDefault()}
                 className="text-link underline decoration-from-font [text-underline-position:from-font]"
               >
                 Learn More
