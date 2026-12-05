@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import shippingIcon from '@/assets/icons/shipping.svg'
 import { formatPrice, priceLabel } from '@/lib/format'
 import { useBundle } from '@/state/BundleContext'
@@ -21,17 +21,20 @@ function Prices({ price, comparePrice, suffix = '' }: { price: number; comparePr
   )
 }
 
-// true for a few seconds after show() is called
+// true for a few seconds after show() is called, clicking again restarts the timer
 function useFlash(ms = 2500) {
   const [isOn, setIsOn] = useState(false)
+  const timer = useRef<number>(undefined)
 
-  useEffect(() => {
-    if (!isOn) return
-    const timer = setTimeout(() => setIsOn(false), ms)
-    return () => clearTimeout(timer)
-  }, [isOn, ms])
+  useEffect(() => () => clearTimeout(timer.current), [])
 
-  return [isOn, () => setIsOn(true)] as const
+  function show() {
+    clearTimeout(timer.current)
+    setIsOn(true)
+    timer.current = window.setTimeout(() => setIsOn(false), ms)
+  }
+
+  return [isOn, show] as const
 }
 
 function ReviewLine({ line, showVariant }: { line: Line; showVariant: boolean }) {
