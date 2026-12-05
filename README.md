@@ -55,5 +55,5 @@ Places where the design was inconsistent and what I went with:
 - "Learn More" links don't go anywhere.
 - No component or end-to-end tests in the repo. The UI was checked against Figma and with Playwright locally.
 - The client trusts the catalog shape. A schema check on both sides would be worth adding if the data ever comes from somewhere else.
-- A saved system isn't checked against the current catalog, so a renamed product would just lose its saved qty.
+- Saved quantities aren't matched against the current catalog, so a renamed product would just lose its saved qty.
 - The designs don't show product cards on phones or steps 2-4 opened at smaller sizes, so those layouts are my call.
