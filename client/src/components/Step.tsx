@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import caretDown from '@/assets/icons/caret-down.svg'
 import caretUp from '@/assets/icons/caret-up.svg'
 import camerasIcon from '@/assets/icons/step-cameras.svg'
@@ -35,9 +36,17 @@ export function Step({ step, index }: Props) {
   const selectedCount = getSelectedCount(state, products)
   const next = catalog.steps[index + 1]
   const icon = icons[step.id]
+  const ref = useRef<HTMLDivElement>(null)
+
+  // the step above collapses when this one opens, which can push this one off the top of the screen
+  useLayoutEffect(() => {
+    if (isOpen && ref.current && ref.current.getBoundingClientRect().top < 0) {
+      ref.current.scrollIntoView()
+    }
+  }, [isOpen])
 
   return (
-    <div className={isOpen ? 'flex flex-col gap-5 rounded-10 bg-panel pt-15' : 'flex flex-col gap-5'}>
+    <div ref={ref} className={isOpen ? 'flex flex-col gap-5 rounded-10 bg-panel pt-15' : 'flex flex-col gap-5'}>
       <p
         className={`px-15 leading-none font-medium tracking-step text-label uppercase ${isOpen ? 'text-12' : 'text-10 md:text-12 lg:text-10'}`}
       >
