@@ -90,7 +90,8 @@
       "price": 999,
       "comparePrice": 1299,
       "priceSuffix": "/mo",
-      "defaultQty": 1
+      "defaultQty": 1,
+      "maxQty": 1
     },
     {
       "id": "motion-sensor",

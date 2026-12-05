@@ -10,7 +10,7 @@ export type State = SavedSystem & {
 }
 
 export type Action =
-  | { type: 'setQty'; key: string; qty: number }
+  | { type: 'setQty'; key: string; qty: number; max?: number }
   | { type: 'selectVariant'; productId: string; variantId: string }
   | { type: 'toggleStep'; step: string }
   | { type: 'openStep'; step: string }
@@ -36,8 +36,16 @@ export function initState(catalog: Catalog, saved?: SavedSystem | null): State {
     }
   }
 
+  const startQty = { ...(saved?.qty ?? qty) }
+  // an older save can't put a product over its limit (the plan is capped at 1)
+  for (const product of catalog.products) {
+    if (product.maxQty !== undefined && (startQty[product.id] ?? 0) > product.maxQty) {
+      startQty[product.id] = product.maxQty
+    }
+  }
+
   return {
-    qty: saved?.qty ?? qty,
+    qty: startQty,
     activeVariants: { ...activeVariants, ...saved?.activeVariants },
     openStep: catalog.steps[0]?.id ?? null,
   }
@@ -45,11 +53,10 @@ export function initState(catalog: Catalog, saved?: SavedSystem | null): State {
 
 export function reducer(state: State, action: Action): State {
   switch (action.type) {
-    case 'setQty':
-      return {
-        ...state,
-        qty: { ...state.qty, [action.key]: Math.max(0, action.qty) },
-      }
+    case 'setQty': {
+      const qty = Math.min(Math.max(0, action.qty), action.max ?? Infinity)
+      return { ...state, qty: { ...state.qty, [action.key]: qty } }
+    }
     case 'selectVariant':
       return {
         ...state,

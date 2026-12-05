@@ -29,6 +29,7 @@ The client proxies `/api` to port 4000. If the API isn't running (or fails), the
 - Quantities live in one map keyed by line: `productId` for products without variants, `productId:variantId` for the rest. Each color keeps its own qty, the card stepper edits the active variant's key, and the review panel lists every key above 0. That's what keeps the card and review steppers in sync without extra wiring.
 - State is Context + `useReducer`. The builder and the review panel read the same state, the app is small, and a reducer keeps every update in one place and easy to test. Derived values (lines, totals, selected counts) are plain selector functions, not stored.
 - The catalog comes from `GET /api/catalog` with the local JSON as a fallback, so the UI is fully data-driven but doesn't depend on the server being up. The server reads the file on each request and returns a 500 with a short message if it's missing or broken.
+- The plan is a subscription, so it's capped at 1 with `maxQty` in the catalog: its card stepper goes between 0 and 1, and an older save with more is cut back to 1. The review line has no stepper, as in the design.
 - Prices are stored in cents to avoid float rounding and formatted only for display.
 - "Save my system for later" writes the qty map and the active variant per product to localStorage (`bundle-builder:system`). The open step isn't saved. On load a saved system is restored, otherwise you get the design's starting state. Broken saved data is ignored.
 

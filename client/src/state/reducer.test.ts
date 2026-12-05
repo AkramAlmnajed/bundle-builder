@@ -155,6 +155,23 @@ describe('initial state', () => {
   })
 })
 
+describe('plan quantity', () => {
+  const plan = catalog.products.find((product) => product.id === 'cam-unlimited')!
+
+  it('goes between 0 and 1', () => {
+    let state = initState(catalog)
+    state = reducer(state, { type: 'setQty', key: plan.id, qty: 2, max: plan.maxQty })
+    expect(getQty(state, plan.id)).toBe(1)
+    state = reducer(state, { type: 'setQty', key: plan.id, qty: 0, max: plan.maxQty })
+    expect(getQty(state, plan.id)).toBe(0)
+  })
+
+  it('caps an older save that has more than one plan', () => {
+    const state = initState(catalog, { qty: { 'cam-unlimited': 2 }, activeVariants: {} })
+    expect(getQty(state, plan.id)).toBe(1)
+  })
+})
+
 describe('accordion', () => {
   it('opens and closes steps', () => {
     let state = initState(catalog)

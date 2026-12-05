@@ -78,7 +78,8 @@ export function ProductCard({ product, className = '' }: Props) {
             <Stepper
               qty={qty}
               locked={product.locked}
-              onChange={(qty) => dispatch({ type: 'setQty', key, qty })}
+              max={product.maxQty}
+              onChange={(qty) => dispatch({ type: 'setQty', key, qty, max: product.maxQty })}
             />
           </div>
           <div className="flex flex-1 flex-col items-end justify-center gap-3 self-stretch text-right text-16 leading-none font-regular tracking-card md:flex-row md:items-center md:justify-end lg:flex-col lg:items-end lg:justify-center">

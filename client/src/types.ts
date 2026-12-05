@@ -21,6 +21,7 @@ export type Product = {
   priceSuffix?: string
   locked?: boolean
   defaultQty?: number
+  maxQty?: number
   variants?: Variant[]
 }
 
